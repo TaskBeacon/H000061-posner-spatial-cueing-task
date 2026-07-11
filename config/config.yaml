@@ -1,0 +1,106 @@
+subinfo_fields:
+  - name: subject_id
+    type: int
+    constraints: {min: 101, max: 999, digits: 3}
+subinfo_mapping:
+  subject_id: 被试编号（3位数字）
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: "{field} 输入无效"
+
+window:
+  size: [1280, 800]
+  units: deg
+  screen: 0
+  bg_color: black
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+
+task:
+  task_name: Posner Spatial Cueing Task
+  save_path: ./outputs/web
+  language: Chinese
+  voice_name: zh-CN-YunyangNeural
+  voice_enabled: false
+  total_blocks: 6
+  total_trials: 360
+  trial_per_block: 60
+  conditions: [valid, invalid, neutral, no_cue, catch]
+  scored_counts_per_block: {valid: 32, invalid: 8, neutral: 8, no_cue: 8, catch: 4}
+  practice_counts: {valid: 6, invalid: 2, neutral: 1, no_cue: 1, catch: 2}
+  cue_target_intervals: [0.4, 0.7]
+  response_key: space
+  key_list: [space]
+  seed_mode: same_across_sub
+  overall_seed: 42061
+  plan_seed: 61061
+  delta: 0.0
+  phase_order: [instruction, cue, cue_target_interval, target, post_target_response, catch_response_window, practice_feedback, iti, block_summary, good_bye]
+
+timing:
+  cue_duration: 0.1
+  target_duration: 0.1
+  response_window: 1.0
+  trial_onset_interval: 2.0
+  feedback_duration: 0.5
+
+stimuli:
+  instruction:
+    type: text
+    font: SimHei
+    text: |-
+      请始终注视屏幕中央的小点，不要移动视线。
+
+      中央菱形的一侧有时会短暂变亮，提示目标更可能出现的位置；整个菱形变亮时只提示目标即将出现。
+      目标是左右方框中短暂出现的白色实心圆形或菱形。
+
+      只要看到目标，请尽快按空格键；如果没有目标，请不要按键。
+      空间提示大多准确，请利用提示，同时保持中央注视。
+
+      按空格键继续。
+    color: white
+    height: 0.75
+    wrapWidth: 24
+    pos: [0, 0]
+  practice_intro: {type: text, font: SimHei, text: "先进行练习。请保持中央注视，看到左右目标时按空格，没有目标时不按。\n\n按空格键开始。", color: white, height: 0.8, wrapWidth: 22, pos: [0, 0]}
+  feedback_correct: {type: text, font: SimHei, text: 正确, color: lime, height: 1.2, pos: [0, 0]}
+  feedback_incorrect: {type: text, font: SimHei, text: 不正确, color: red, height: 1.2, pos: [0, 0]}
+  block_break: {type: text, font: SimHei, text: "第 {block_num}/{total_blocks} 组完成\n\n正确率：{accuracy}\n当前线索效应：{validity_effect}\n\n请稍作休息，按空格键继续。", color: white, height: 0.8, wrapWidth: 22, pos: [0, 0]}
+  good_bye: {type: text, font: SimHei, text: "任务完成\n\n总正确率：{accuracy}\n虚报率：{false_alarm_rate}\n线索效应（无效-有效）：{validity_effect}\n警觉效应（无线索-中性）：{alerting_effect}\n\n按空格键退出。", color: white, height: 0.8, wrapWidth: 24, pos: [0, 0]}
+  center_left: {type: shape, vertices: [[0, 0.8], [-1.3, 0], [0, -0.8]], size: 2.08, pos: [-0.65, 0], closeShape: true, fillColor: dimgray, lineColor: gray, lineWidth: 0.04}
+  center_right: {type: shape, vertices: [[0, 0.8], [1.3, 0], [0, -0.8]], size: 2.08, pos: [0.65, 0], closeShape: true, fillColor: dimgray, lineColor: gray, lineWidth: 0.04}
+  cue_left: {type: shape, vertices: [[0, 0.8], [-1.3, 0], [0, -0.8]], size: 2.08, pos: [-0.65, 0], closeShape: true, fillColor: white, lineColor: white, lineWidth: 0.04}
+  cue_right: {type: shape, vertices: [[0, 0.8], [1.3, 0], [0, -0.8]], size: 2.08, pos: [0.65, 0], closeShape: true, fillColor: white, lineColor: white, lineWidth: 0.04}
+  fixation: {type: circle, radius: 0.10, fillColor: black, lineColor: white, lineWidth: 1, pos: [0, 0]}
+  box_left: {type: rect, width: 3.0, height: 3.0, fillColor: black, lineColor: gray, lineWidth: 2, pos: [-9.6, 0]}
+  box_right: {type: rect, width: 3.0, height: 3.0, fillColor: black, lineColor: gray, lineWidth: 2, pos: [9.6, 0]}
+  target_circle_left: {type: circle, radius: 0.65, fillColor: white, lineColor: white, lineWidth: 1, pos: [-9.6, 0]}
+  target_circle_right: {type: circle, radius: 0.65, fillColor: white, lineColor: white, lineWidth: 1, pos: [9.6, 0]}
+  target_diamond_left: {type: shape, vertices: [[0, 0.65], [0.65, 0], [0, -0.65], [-0.65, 0]], size: 1.3, closeShape: true, fillColor: white, lineColor: white, lineWidth: 0.04, pos: [-9.6, 0]}
+  target_diamond_right: {type: shape, vertices: [[0, 0.65], [0.65, 0], [0, -0.65], [-0.65, 0]], size: 1.3, closeShape: true, fillColor: white, lineColor: white, lineWidth: 0.04, pos: [9.6, 0]}
+
+triggers:
+  map:
+    experiment_start: 1
+    block_start: 10
+    cue_valid: 20
+    cue_invalid: 21
+    cue_neutral: 22
+    cue_no_cue: 23
+    cue_catch: 24
+    cue_target_interval: 30
+    target_left: 40
+    target_right: 41
+    catch_window: 42
+    target_response: 50
+    false_alarm: 51
+    response_timeout: 52
+    practice_feedback: 60
+    iti: 70
+    block_end: 90
+    experiment_end: 99
+  driver: {type: browser_event}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}

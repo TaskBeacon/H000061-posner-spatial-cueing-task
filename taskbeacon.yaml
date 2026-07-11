@@ -1,0 +1,22 @@
+id: H000061
+slug: posner-spatial-cueing-task
+title: Posner Spatial Cueing Task
+acquisition: behavior
+variant: html
+cognitive_domain:
+  - attention
+  - spatial-attention
+  - attentional-orienting
+maturity: draft
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: web
+evidence:
+  - references/alignment-matrix.md
+  - references/validation-checklist.md
+maintainer:
+  - TaskBeacon
+short_description: Browser companion for T000061, preserving predictive central cues, valid/invalid/neutral/no-cue/catch conditions, dual SOAs, target detection, and Posner effect scoring.
